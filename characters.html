@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>캐릭터 일관성 — Miss Holly Is Too Jolly! (MWS #14)</title>
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-group">
+      <a class="brand" href="index.html">🎄 Miss Holly Is Too Jolly!</a>
+      <a class="nav-link" href="index.html">원문 읽기</a>
+      <a class="nav-link active" href="characters.html">캐릭터</a>
+      <a class="nav-link" href="backgrounds.html">배경</a>
+      <a class="nav-link" href="vocabulary.html">단어장</a>
+    </div>
+    <div class="topbar-group">
+      <div class="segmented">
+        <button class="btn" data-theme-pick="paper">페이퍼</button>
+        <button class="btn" data-theme-pick="sepia">세피아</button>
+        <button class="btn" data-theme-pick="dark">다크</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="meta-wrap">
+    <section class="meta-hero">
+      <h1>캐릭터 일관성 페이지 (실사 35mm Kodak 필름 고정)</h1>
+      <p id="heroSub"></p>
+      <div class="topbar-group" style="margin-top:14px;">
+        <div class="segmented">
+          <button class="btn active" id="tabSheets">인물별 시트 (14)</button>
+          <button class="btn" id="tabHeights">키 비교 시트 (3)</button>
+        </div>
+        <div class="segmented" id="groupFilter">
+          <button class="btn active" data-group="all">전체</button>
+          <button class="btn" data-group="students">2학년 학생들</button>
+          <button class="btn" data-group="teachers">교사 · 교직원</button>
+          <button class="btn" data-group="family_and_guests">가족 · 외부 인사</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sheetsView" class="card-grid"></section>
+    <section id="heightsView" class="hidden"></section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox"><img id="lightboxImg" alt="확대 보기"></div>
+
+  <script src="js/characters_data.js"></script>
+  <script>
+    (() => {
+      const D = window.CHARACTERS_DATA;
+      const savedTheme = localStorage.getItem("mws14_theme") || "paper";
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        localStorage.setItem("mws14_theme", t);
+        document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.toggle("active", b.dataset.themePick === t));
+      }
+      setTheme(savedTheme);
+      document.querySelectorAll("[data-theme-pick]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themePick)));
+
+      document.getElementById("heroSub").textContent = `${D.series} · ${D.era} · 인물당 16:9 단독 스튜디오 턴어라운드 + cm 키 비교 라인업`;
+
+      const sheetsView = document.getElementById("sheetsView");
+      const heightsView = document.getElementById("heightsView");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      lightbox.addEventListener("click", () => lightbox.classList.add("hidden"));
+
+      function copyText(text, btn) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = "복사 완료!";
+          setTimeout(() => btn.textContent = orig, 1400);
+        });
+      }
+
+      let curGroup = "all";
+      function renderSheets() {
+        const list = curGroup === "all" ? D.characters : D.characters.filter(c => c.group === curGroup);
+        sheetsView.innerHTML = "";
+        list.forEach(c => {
+          const card = document.createElement("article");
+          card.className = "card";
+          const samplePages = c.pages.slice(0, 12);
+          const pagesHtml = samplePages.map(p => `<a class="pill" href="index.html#page=${p}">p.${p}</a>`).join("")
+            + (c.pages.length > 12 ? `<span class="pill">+${c.pages.length - 12}쪽</span>` : "");
+
+          card.innerHTML = `
+            <div class="sheet-box" title="클릭 시 확대">
+              <img src="${c.sheet}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+              <div class="sheet-empty" style="display:none;">
+                <strong>16:9 단독 턴어라운드 시트 대기 중</strong><br>
+                <span>${c.sheet}</span>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+                <strong style="font-size:16px;">${c.name}</strong>
+                <span style="font-size:12px;color:var(--accent);font-weight:700;">${c.heightCm} cm · ${c.code}</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${c.role} · ${c.groupLabel}</div>
+            </div>
+            <div style="font-size:13px;"><strong>고정 외형:</strong> ${c.visual}</div>
+            <div style="font-size:12px;color:var(--muted);"><strong>원문 근거:</strong> ${c.evidence}</div>
+            <div class="pill-row">${pagesHtml}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+              <button class="btn" data-copy="token">영문 토큰 복사</button>
+              <button class="btn" data-copy="turnaround">16:9 턴어라운드 프롬프트 복사</button>
+            </div>
+          `;
+          card.querySelector(".sheet-box").addEventListener("click", () => {
+            const img = card.querySelector("img");
+            if (img && img.style.display !== "none" && img.naturalWidth > 0) {
+              lightboxImg.src = img.src;
+              lightbox.classList.remove("hidden");
+            }
+          });
+          card.querySelector('[data-copy="token"]').addEventListener("click", e => copyText(c.prompt, e.target));
+          card.querySelector('[data-copy="turnaround"]').addEventListener("click", e => copyText(c.turnaround_prompt, e.target));
+          sheetsView.appendChild(card);
+        });
+      }
+
+      function renderHeights() {
+        const cardsHtml = D.heightSheets.map((h, i) => `
+          <article class="card">
+            <div class="sheet-box">
+              <img src="${h.path}" alt="${h.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+              <div class="sheet-empty" style="display:none;">
+                <strong>16:9 키 비교 라인업 대기 중</strong><br><span>${h.path}</span>
+              </div>
+            </div>
+            <strong>${h.title}</strong>
+            <div style="font-size:12px;color:var(--muted);">${h.lineup}</div>
+            <button class="btn" data-copy-h="${i}">라인업 프롬프트 복사</button>
+          </article>
+        `).join("");
+
+        const sorted = [...D.characters].sort((a, b) => b.heightCm - a.heightCm);
+        const maxH = Math.max(...sorted.map(c => c.heightCm));
+        const barsHtml = sorted.map(c => `
+          <div class="height-bar-row">
+            <span>${c.name}</span>
+            <div class="height-bar-track"><div class="height-bar-fill" style="width:${(c.heightCm / maxH * 100).toFixed(1)}%"></div></div>
+            <strong style="text-align:right;">${c.heightCm} cm</strong>
+          </div>
+        `).join("");
+
+        heightsView.innerHTML = `<div class="card-grid">${cardsHtml}</div><div class="height-chart"><h3 style="margin-top:0;">전체 등장인물 상대 신장 스케일 (cm)</h3>${barsHtml}</div>`;
+        heightsView.querySelectorAll("[data-copy-h]").forEach(btn => {
+          btn.addEventListener("click", () => copyText(D.heightSheets[Number(btn.dataset.copyH)].prompt, btn));
+        });
+      }
+
+      document.getElementById("tabSheets").addEventListener("click", e => {
+        e.target.classList.add("active");
+        document.getElementById("tabHeights").classList.remove("active");
+        sheetsView.classList.remove("hidden");
+        heightsView.classList.add("hidden");
+        document.getElementById("groupFilter").classList.remove("hidden");
+      });
+      document.getElementById("tabHeights").addEventListener("click", e => {
+        e.target.classList.add("active");
+        document.getElementById("tabSheets").classList.remove("active");
+        sheetsView.classList.add("hidden");
+        heightsView.classList.remove("hidden");
+        document.getElementById("groupFilter").classList.add("hidden");
+      });
+      document.querySelectorAll("[data-group]").forEach(b => b.addEventListener("click", () => {
+        curGroup = b.dataset.group;
+        document.querySelectorAll("[data-group]").forEach(x => x.classList.toggle("active", x.dataset.group === curGroup));
+        renderSheets();
+      }));
+
+      renderSheets();
+      renderHeights();
+    })();
+  </script>
+</body>
+</html>

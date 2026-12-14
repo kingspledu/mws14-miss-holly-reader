@@ -1,0 +1,95 @@
+{
+  "book_title": "Miss Holly Is Too Jolly!",
+  "style": "Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark",
+  "backgrounds": [
+    {
+      "id": "bg_hallway",
+      "name": "Ella Mentry 학교 복도",
+      "chapters": [
+        1,
+        3,
+        4,
+        8,
+        11
+      ],
+      "summary": "밝은 타일 바닥, 사물함, 게시판, 12월 홀리데이 종이 장식과 빨간·초록 풍선/스트리머가 걸린 미국 초등학교 복도.",
+      "prompt_token": "bright American elementary school hallway with polished linoleum floor, metal lockers, bulletin boards, and December red-and-green paper streamers and festive decorations",
+      "sheet": "assets/backgrounds/bg_hallway.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of Ella Mentry 학교 복도: Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: bright American elementary school hallway with polished linoleum floor, metal lockers, bulletin boards, and December red-and-green paper streamers and festive decorations. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    },
+    {
+      "id": "bg_language_lab",
+      "name": "스페인어 어학실 (Language Lab)",
+      "chapters": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "summary": "시험관 없는 평범한 초등학교 어학실. 화이트보드, 스페인어 포스터, 학생 책상들, 벽장, Ch.2 별 모양 피냐타와 Ch.8 벽에 테이프로 붙인 겨우살이.",
+      "prompt_token": "plain American elementary school language lab room with student desks, whiteboard, small Spanish vocabulary posters, supply closet, and festive winter paper accents",
+      "sheet": "assets/backgrounds/bg_language_lab.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of 스페인어 어학실 (Language Lab): Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: plain American elementary school language lab room with student desks, whiteboard, small Spanish vocabulary posters, supply closet, and festive winter paper accents. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    },
+    {
+      "id": "bg_miss_daisy_room",
+      "name": "Miss Daisy의 2학년 교실",
+      "chapters": [
+        3,
+        4,
+        6,
+        11
+      ],
+      "summary": "따뜻하고 아기자기한 2학년 담임 교실. 알파벳 띠, 칠판, 모둠 책상, 시크릿 산타 유리 어항, 하누카 드레이들 놀이 공간, 겨울 창가.",
+      "prompt_token": "cozy sunlit American 2nd-grade classroom with wooden student desks, chalkboard, alphabet banner, winter paper snowflakes on windows, and colorful student artwork",
+      "sheet": "assets/backgrounds/bg_miss_daisy_room.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of Miss Daisy의 2학년 교실: Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: cozy sunlit American 2nd-grade classroom with wooden student desks, chalkboard, alphabet banner, winter paper snowflakes on windows, and colorful student artwork. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    },
+    {
+      "id": "bg_all_purpose_room",
+      "name": "다목적 강당 · 무대 · 무대 뒤 (All-Purpose Room)",
+      "chapters": [
+        3,
+        9,
+        12
+      ],
+      "summary": "조립식 의자가 가득 찬 초등학교 다목적 강당과 커튼 무대. 대형 지팡이 사탕·눈사람·가짜 눈·거대 순록 소품·천장 도르래 썰매·무대 뒤 대기 공간·뒷문 출구.",
+      "prompt_token": "American elementary school all-purpose room auditorium with red stage curtains, holiday pageant stage decorated with giant candy canes, snowmen, fake snow, overhead rigging, and rows of folding chairs",
+      "sheet": "assets/backgrounds/bg_all_purpose_room.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of 다목적 강당 · 무대 · 무대 뒤 (All-Purpose Room): Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: American elementary school all-purpose room auditorium with red stage curtains, holiday pageant stage decorated with giant candy canes, snowmen, fake snow, overhead rigging, and rows of folding chairs. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    },
+    {
+      "id": "bg_cafeteria",
+      "name": "학교 급식실 (Cafeteria / Lunchroom)",
+      "chapters": [
+        7
+      ],
+      "summary": "긴 접이식 급식 테이블, 스테인리스 배식 카운터, 우유팩·도시락·식판이 놓인 활기찬 초등학교 급식실.",
+      "prompt_token": "lively American elementary school cafeteria lunchroom with long folding lunch tables, stainless steel serving counter, lunchboxes, milk cartons, and bright overhead fluorescent lighting",
+      "sheet": "assets/backgrounds/bg_cafeteria.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of 학교 급식실 (Cafeteria / Lunchroom): Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: lively American elementary school cafeteria lunchroom with long folding lunch tables, stainless steel serving counter, lunchboxes, milk cartons, and bright overhead fluorescent lighting. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    },
+    {
+      "id": "bg_aj_home_car",
+      "name": "A.J.의 집 · 엄마 자동차",
+      "chapters": [
+        10
+      ],
+      "summary": "따뜻한 겨울철 미국 가정집 거실·침실(작은 어항이 있는 공간)과 겨울 거리를 달리는 가족 세단 자동차 내부.",
+      "prompt_token": "cozy suburban American family home living room and bedroom in December winter daylight, plus interior of a family sedan driving down a chilly neighborhood street",
+      "sheet": "assets/backgrounds/bg_aj_home_car.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of A.J.의 집 · 엄마 자동차: Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: cozy suburban American family home living room and bedroom in December winter daylight, plus interior of a family sedan driving down a chilly neighborhood street. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    },
+    {
+      "id": "bg_pet_store",
+      "name": "쇼핑몰 펫샵 (Pet Store)",
+      "chapters": [
+        10
+      ],
+      "summary": "은은하게 빛나는 열대어·금붕어 수족관 벽면, 거북이·뱀 테라리움, 계산대와 'DID YOU FORGET ANYTHING?' 안내판이 있는 펫샵.",
+      "prompt_token": "warmly lit neighborhood mall pet store interior lined with glowing glass fish aquariums, 10-cent goldfish tanks, reptile terrariums, and a front checkout counter",
+      "sheet": "assets/backgrounds/bg_pet_store.webp",
+      "four_view_prompt": "16:9 horizontal 4-view architectural location reference sheet (2x2 clean grid, no text or labels) of 쇼핑몰 펫샵 (Pet Store): Top-Left wide establishing shot, Top-Right opposite reverse angle, Bottom-Left medium interior corner detail, Bottom-Right atmospheric lighting view. Location details: warmly lit neighborhood mall pet store interior lined with glowing glass fish aquariums, 10-cent goldfish tanks, reptile terrariums, and a front checkout counter. Empty of characters so it serves as a pure background bible. Photorealistic 35mm Kodak film photography, live-action feature-film still, naturalistic lighting, authentic skin texture, real fabric clothing, genuine physical locations, subtle film grain, shallow depth of field where appropriate, NO illustration, NO cartoon, NO anime, NO 3D render, NO text or watermark."
+    }
+  ]
+}

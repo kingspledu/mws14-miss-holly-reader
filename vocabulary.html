@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>단어장 — Miss Holly Is Too Jolly! (MWS #14)</title>
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-group">
+      <a class="brand" href="index.html">🎄 Miss Holly Is Too Jolly!</a>
+      <a class="nav-link" href="index.html">원문 읽기</a>
+      <a class="nav-link" href="characters.html">캐릭터</a>
+      <a class="nav-link" href="backgrounds.html">배경</a>
+      <a class="nav-link active" href="vocabulary.html">단어장</a>
+    </div>
+    <div class="topbar-group">
+      <div class="segmented">
+        <button class="btn" data-theme-pick="paper">페이퍼</button>
+        <button class="btn" data-theme-pick="sepia">세피아</button>
+        <button class="btn" data-theme-pick="dark">다크</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="meta-wrap">
+    <section class="meta-hero">
+      <h1>핵심 어휘 · 스페인어 표현 단어장</h1>
+      <p>본문에서 단어를 클릭하면 팝업으로도 바로 뜻을 확인할 수 있습니다. 페이지 배지를 누르면 해당 원문 페이지로 이동합니다.</p>
+      <input class="search-input" id="vSearch" type="search" placeholder="단어 또는 뜻 검색..." style="margin-top:12px;max-width:360px;">
+    </section>
+    <section id="vGrid" class="card-grid"></section>
+  </main>
+
+  <script src="js/vocabulary_data.js"></script>
+  <script>
+    (() => {
+      const list = window.VOCABULARY_DATA || [];
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        localStorage.setItem("mws14_theme", t);
+        document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.toggle("active", b.dataset.themePick === t));
+      }
+      setTheme(localStorage.getItem("mws14_theme") || "paper");
+      document.querySelectorAll("[data-theme-pick]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themePick)));
+
+      const grid = document.getElementById("vGrid");
+      function render(q = "") {
+        const f = q.trim().toLowerCase();
+        const items = f ? list.filter(v => v.word.toLowerCase().includes(f) || v.meaning.toLowerCase().includes(f) || v.note.toLowerCase().includes(f)) : list;
+        grid.innerHTML = items.map(v => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <strong style="font-size:18px;color:var(--accent);">${v.word}</strong>
+              <span style="font-size:12px;color:var(--muted);">${v.pos} ${v.pron}</span>
+            </div>
+            <div style="font-weight:700;font-size:15px;">${v.meaning}</div>
+            <div style="font-size:12px;color:var(--muted);">${v.note}</div>
+            <div class="pill-row">${v.pages.map(p => `<a class="pill" href="index.html#page=${p}">p.${p}</a>`).join("")}</div>
+          </article>
+        `).join("");
+      }
+      document.getElementById("vSearch").addEventListener("input", e => render(e.target.value));
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>배경 로케이션 — Miss Holly Is Too Jolly! (MWS #14)</title>
+  <link rel="stylesheet" href="css/reader.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-group">
+      <a class="brand" href="index.html">🎄 Miss Holly Is Too Jolly!</a>
+      <a class="nav-link" href="index.html">원문 읽기</a>
+      <a class="nav-link" href="characters.html">캐릭터</a>
+      <a class="nav-link active" href="backgrounds.html">배경</a>
+      <a class="nav-link" href="vocabulary.html">단어장</a>
+    </div>
+    <div class="topbar-group">
+      <div class="segmented">
+        <button class="btn" data-theme-pick="paper">페이퍼</button>
+        <button class="btn" data-theme-pick="sepia">세피아</button>
+        <button class="btn" data-theme-pick="dark">다크</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="meta-wrap">
+    <section class="meta-hero">
+      <h1>핵심 반복 배경 4뷰 로케이션 바이블 (실사 35mm 고정)</h1>
+      <p>MWS 14권의 7개 핵심 로케이션(복도 · 어학실 · 미스 데이지 교실 · 다목적 강당/무대 · 급식실 · 집/차 · 펫샵)을 4뷰 시트로 고정해 교실 오치환을 원천 차단합니다.</p>
+    </section>
+    <section id="bgGrid" class="card-grid"></section>
+  </main>
+
+  <div class="lightbox hidden" id="lightbox"><img id="lightboxImg" alt="확대 보기"></div>
+
+  <script src="js/backgrounds_data.js"></script>
+  <script>
+    (() => {
+      const D = window.BACKGROUNDS_DATA;
+      function setTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        localStorage.setItem("mws14_theme", t);
+        document.querySelectorAll("[data-theme-pick]").forEach(b => b.classList.toggle("active", b.dataset.themePick === t));
+      }
+      setTheme(localStorage.getItem("mws14_theme") || "paper");
+      document.querySelectorAll("[data-theme-pick]").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themePick)));
+
+      const grid = document.getElementById("bgGrid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      lightbox.addEventListener("click", () => lightbox.classList.add("hidden"));
+
+      D.backgrounds.forEach(bg => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const chPills = bg.chapters.map(c => `<span class="pill">Ch.${c}</span>`).join("");
+        card.innerHTML = `
+          <div class="sheet-box">
+            <img src="${bg.sheet}" alt="${bg.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <div class="sheet-empty" style="display:none;">
+              <strong>16:9 4뷰 배경 시트 대기 중</strong><br><span>${bg.sheet}</span>
+            </div>
+          </div>
+          <strong style="font-size:16px;">${bg.name}</strong>
+          <div style="font-size:13px;">${bg.summary}</div>
+          <div class="pill-row">${chPills}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+            <button class="btn" data-copy="tok">배경 토큰 복사</button>
+            <button class="btn" data-copy="4v">4뷰 시트 프롬프트 복사</button>
+          </div>
+        `;
+        card.querySelector(".sheet-box").addEventListener("click", () => {
+          const img = card.querySelector("img");
+          if (img && img.style.display !== "none" && img.naturalWidth > 0) {
+            lightboxImg.src = img.src;
+            lightbox.classList.remove("hidden");
+          }
+        });
+        card.querySelector('[data-copy="tok"]').addEventListener("click", e => {
+          navigator.clipboard.writeText(bg.prompt_token);
+          e.target.textContent = "복사 완료!";
+          setTimeout(() => e.target.textContent = "배경 토큰 복사", 1300);
+        });
+        card.querySelector('[data-copy="4v"]').addEventListener("click", e => {
+          navigator.clipboard.writeText(bg.four_view_prompt);
+          e.target.textContent = "복사 완료!";
+          setTimeout(() => e.target.textContent = "4뷰 시트 프롬프트 복사", 1300);
+        });
+        grid.appendChild(card);
+      });
+    })();
+  </script>
+</body>
+</html>
